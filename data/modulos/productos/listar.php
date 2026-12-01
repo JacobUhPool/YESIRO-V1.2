@@ -54,9 +54,10 @@ include RUTA_INCLUDES . '/encabezado.php';
         <summary class="fw-semibold" style="cursor:pointer;">📂 Gestionar secciones / categorías (Crear, editar o eliminar)</summary>
         <div class="mt-3">
             <form method="post" action="<?= url('acciones/productos/categorias.php') ?>" class="d-flex gap-2 mb-3" style="max-width:420px;">
-                <?= csrf_campo() ?>
+            <?= csrf_campo() ?>
                 <input type="hidden" name="accion" value="crear">
-                <input type="text" name="nombre" class="form-control form-control-sm" placeholder="Nueva sección (ej. Pan integral)" required>
+                <label for="nueva_categoria_nombre" class="visually-hidden">Nombre de nueva sección</label>
+                <input type="text" id="nueva_categoria_nombre" name="nombre" class="form-control form-control-sm" placeholder="Nueva sección (ej. Pan integral)" required>
                 <button class="btn btn-sm btn-success">Agregar</button>
             </form>
             <div class="d-flex flex-wrap gap-2">
@@ -64,9 +65,8 @@ include RUTA_INCLUDES . '/encabezado.php';
                     <div class="d-flex align-items-center gap-1 border rounded p-1 bg-white">
                         <form method="post" action="<?= url('acciones/productos/categorias.php') ?>" class="d-flex gap-1">
                             <?= csrf_campo() ?>
-                            <input type="hidden" name="accion" value="editar">
-                            <input type="hidden" name="id_categoria" value="<?= (int)$c['id_categoria'] ?>">
-                            <input type="text" name="nombre" value="<?= e($c['nombre']) ?>" class="form-control form-control-sm" style="width:160px;" required>
+                            <label for="cat_nombre_<?= (int)$c['id_categoria'] ?>" class="visually-hidden">Editar sección</label>
+                            <input type="text" id="cat_nombre_<?= (int)$c['id_categoria'] ?>" name="nombre" value="<?= e($c['nombre']) ?>" class="form-control form-control-sm" style="width:160px;" required>
                             <button class="btn btn-sm btn-outline-primary" title="Guardar nombre">✓</button>
                         </form>
                         <form method="post" action="<?= url('acciones/productos/categorias.php') ?>" onsubmit="return confirm('¿Eliminar esta sección? Sus productos pasarán a Sin sección.');">
