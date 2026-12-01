@@ -56,7 +56,7 @@ include RUTA_INCLUDES . '/encabezado.php';
     <div class="col-lg-7">
         <div class="card shadow-sm">
             <div class="card-body">
-                <input type="text" id="buscar" class="form-control mb-3" placeholder="🔍 Buscar pan o bebida...">
+               <label for="buscar" class="visually-hidden">Buscar pan o bebida</label>
 
                 <!-- Secciones (Pan dulce, Pan salado, ...) -->
                 <div class="d-flex flex-wrap gap-2 mb-3">
@@ -98,27 +98,34 @@ include RUTA_INCLUDES . '/encabezado.php';
                             <option value="<?= $c['id_cliente'] ?>"><?= e($c['nombre']) ?></option>
                         <?php endwhile; ?>
                     </select>
+                   
+<!-- Forma de pago -->
+<fieldset>
+    <legend class="form-label fs-6">Forma de pago</legend>
 
-                    <!-- Forma de pago -->
-                    <label class="form-label d-block">Forma de pago</label>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="metodo_pago" id="pago_efectivo" value="Efectivo" checked>
-                        <label class="form-check-label" for="pago_efectivo">Efectivo</label>
-                    </div>
-                    <div class="form-check form-check-inline mb-3">
-                        <input class="form-check-input" type="radio" name="metodo_pago" id="pago_tarjeta" value="Tarjeta">
-                        <label class="form-check-label" for="pago_tarjeta">Tarjeta</label>
-                    </div>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="metodo_pago"
+               id="pago_efectivo" value="Efectivo" checked>
+        <label class="form-check-label" for="pago_efectivo">Efectivo</label>
+    </div>
 
-                    <!-- Solo para efectivo: recibido y cambio -->
-                    <div id="bloque-efectivo" class="mb-3">
-                        <div class="input-group mb-2">
-                            <span class="input-group-text">Recibido $</span>
-                            <input type="number" class="form-control" name="recibido" id="recibido" min="0" step="0.01">
-                            <button type="button" class="btn btn-outline-secondary" id="btn-exacto">Exacto</button>
-                        </div>
-                        <div>Cambio: <b id="cambio">—</b></div>
-                    </div>
+    <div class="form-check form-check-inline mb-3">
+        <input class="form-check-input" type="radio" name="metodo_pago"
+               id="pago_tarjeta" value="Tarjeta">
+        <label class="form-check-label" for="pago_tarjeta">Tarjeta</label>
+    </div>
+</fieldset>
+
+<!-- Solo para efectivo: recibido y cambio -->
+<div id="bloque-efectivo" class="mb-3">
+    <div class="input-group mb-2">
+        <label class="input-group-text" for="recibido">Recibido $</label>
+        <input type="number" class="form-control" name="recibido"
+               id="recibido" min="0" step="0.01">
+        <button type="button" class="btn btn-outline-secondary" id="btn-exacto">Exacto</button>
+    </div>
+    <div>Cambio: <b id="cambio">—</b></div>
+</div>
 
                     <button type="submit" class="btn btn-cafe w-100 btn-lg">Cobrar</button>
                 </form>

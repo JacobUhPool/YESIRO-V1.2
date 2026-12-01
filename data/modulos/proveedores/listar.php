@@ -24,7 +24,8 @@ include RUTA_INCLUDES . '/encabezado.php';
 ?>
 <div class="d-flex flex-wrap gap-2 mb-3">
     <form method="get" class="d-flex gap-2">
-        <input type="text" class="form-control" name="q" value="<?= e($q) ?>" placeholder="Buscar...">
+        <label for="buscar_proveedores" class="visually-hidden">Buscar proveedores por nombre, municipio, teléfono o correo</label>
+<input type="text" id="buscar_proveedores" class="form-control" name="q" value="<?= e($q) ?>" placeholder="Buscar...">
         <button class="btn btn-outline-secondary">Buscar</button>
     </form>
     <?php if ($puede_agregar): ?>
@@ -44,7 +45,7 @@ include RUTA_INCLUDES . '/encabezado.php';
                 <td>
                     <!-- EDITAR: abre el formulario con los datos cargados -->
                     <a class="btn btn-sm btn-outline-primary" href="<?= url('modulos/proveedores/formulario.php?id=' . $f['id_proveedor']) ?>">✏️ Editar</a>
-                    <?php if (true): ?>
+                    
                     <!-- ELIMINAR: se envía a acciones/proveedores/eliminar.php (pide confirmación) -->
                     <form method="post" action="<?= url('acciones/proveedores/eliminar.php') ?>" class="d-inline"
                           data-confirmar="¿Eliminar este proveedor?">
@@ -52,7 +53,7 @@ include RUTA_INCLUDES . '/encabezado.php';
                         <input type="hidden" name="id" value="<?= $f['id_proveedor'] ?>">
                         <button class="btn btn-sm btn-outline-danger">🗑 Eliminar</button>
                     </form>
-                    <?php endif; ?>
+                    
                 </td>
                 <?php endif; ?>
             </tr>

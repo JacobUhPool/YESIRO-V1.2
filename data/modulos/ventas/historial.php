@@ -42,7 +42,8 @@ $titulo = $ve_todas ? "Historial de ventas" : "Mis ventas";
 include RUTA_INCLUDES . '/encabezado.php';
 ?>
 <form method="get" class="d-flex gap-2 mb-3" style="max-width:340px">
-    <input type="date" class="form-control" name="fecha" value="<?= e($fecha) ?>">
+    <label for="fecha_ventas" class="visually-hidden">Fecha de las ventas</label>
+     <input type="date" id="fecha_ventas" class="form-control" name="fecha" value="<?= e($fecha) ?>">
     <button class="btn btn-outline-secondary">Ver</button>
 </form>
 

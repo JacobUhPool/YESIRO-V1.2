@@ -44,7 +44,8 @@ include RUTA_INCLUDES . '/encabezado.php';
 <div class="d-flex flex-wrap gap-2 mb-3">
     <form method="get" class="d-flex gap-2">
         <input type="hidden" name="tipo" value="<?= e($tipo) ?>">
-        <input type="text" class="form-control" name="q" value="<?= e($q) ?>" placeholder="Buscar producto...">
+        <label for="buscar_producto" class="visually-hidden">Buscar producto</label>
+        <input type="text" id="buscar_producto" class="form-control" name="q" value="<?= e($q) ?>" placeholder="Buscar producto...">
         <button class="btn btn-outline-secondary">Buscar</button>
     </form>
     <a class="btn btn-cafe ms-auto" href="<?= url('modulos/productos/formulario.php') ?>">➕ Agregar producto</a>
@@ -79,8 +80,12 @@ include RUTA_INCLUDES . '/encabezado.php';
                     <form method="post" action="<?= url('acciones/productos/ajustar_stock.php') ?>" class="d-inline-flex gap-1">
                         <?= csrf_campo() ?>
                         <input type="hidden" name="id" value="<?= $f['id_producto'] ?>">
-                        <input type="number" name="cantidad" class="form-control form-control-sm" style="width:80px"
-                               min="0.01" step="0.01" placeholder="Cant." required>
+                        <label for="cantidad_<?= (int)$f['id_producto'] ?>" class="visually-hidden">
+                        Cantidad para ajustar existencias de <?= e($f['nombre']) ?>
+                        </label>
+                        <input type="number" id="cantidad_<?= (int)$f['id_producto'] ?>" name="cantidad"
+                        class="form-control form-control-sm" style="width:80px"
+                        min="0.01" step="0.01" placeholder="Cant." required>
                         <button name="operacion" value="sumar" class="btn btn-sm btn-success">+</button>
                         <button name="operacion" value="restar" class="btn btn-sm btn-warning">−</button>
                     </form>

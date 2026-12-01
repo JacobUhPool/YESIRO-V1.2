@@ -1,7 +1,11 @@
 <?php
 $host = "127.0.0.1";
-$usuario = "root";
-$clave = "";
+$usuario = getenv('YESIRO_DB_USER');
+$clave = getenv('YESIRO_DB_PASSWORD');
+
+if ($usuario === false || $usuario === '' || $clave === false || $clave === '') {
+    die('Falta configurar el usuario o la contraseña de MySQL.');
+}
 $base = "panaderia";
 $puerto = 3307;
 
