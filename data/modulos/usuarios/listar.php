@@ -69,15 +69,24 @@ include RUTA_INCLUDES . '/encabezado.php';
                     <!-- Cambiar contraseña -->
                     <form method="post" action="<?= url('acciones/usuarios/cambiar_clave.php') ?>" class="d-inline-flex gap-1 mb-1">
                         <?= csrf_campo() ?><input type="hidden" name="id" value="<?= $f['id_usuario'] ?>">
-                        <input type="password" class="form-control form-control-sm" style="width:130px" name="clave" placeholder="Nueva clave" minlength="8" required>
-                        <button class="btn btn-sm btn-outline-primary">Cambiar clave</button>
+                <label for="clave_<?= (int)$f['id_usuario'] ?>" class="visually-hidden">
+                    Nueva clave para <?= e($f['nombre']) ?>
+                </label>
+                <input type="password" id="clave_<?= (int)$f['id_usuario'] ?>" name="clave"
+                       class="form-control form-control-sm" style="width:130px"
+                       placeholder="Nueva clave" minlength="8" required>                        
+                       <button class="btn btn-sm btn-outline-primary">Cambiar clave</button>
                     </form>
                 <?php endif; ?>
                 <?php if ($puedo && !$soyYo): ?>
                     <!-- Cambiar rango -->
                     <form method="post" action="<?= url('acciones/usuarios/cambiar_rol.php') ?>" class="d-inline-flex gap-1 mb-1">
                         <?= csrf_campo() ?><input type="hidden" name="id" value="<?= $f['id_usuario'] ?>">
-                        <select name="rol" class="form-select form-select-sm" style="width:140px">
+                        <label for="rol_<?= (int)$f['id_usuario'] ?>" class="visually-hidden">
+                             Rango de <?= e($f['nombre']) ?>
+                        </label>
+                         <select id="rol_<?= (int)$f['id_usuario'] ?>" name="rol"
+                                 class="form-select form-select-sm" style="width:140px">
                             <?php foreach ($asignables as $r): ?>
                                 <option value="<?= $r ?>" <?= $r === $f['rol'] ? 'selected' : '' ?>><?= e(nombre_rol($r)) ?></option>
                             <?php endforeach; ?>

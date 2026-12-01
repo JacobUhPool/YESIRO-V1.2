@@ -23,8 +23,8 @@ $titulo = "Bitácora del sistema";
 include RUTA_INCLUDES . '/encabezado.php';
 ?>
 <form method="get" class="d-flex gap-2 mb-3" style="max-width:420px">
-    <input type="text" class="form-control" name="q" value="<?= e($q) ?>" placeholder="Buscar usuario, acción o detalle...">
-    <button class="btn btn-outline-secondary">Buscar</button>
+<label for="buscar_bitacora" class="visually-hidden">Buscar por usuario, acción o detalle</label>
+<input type="text" id="buscar_bitacora" class="form-control" name="q" value="<?= e($q) ?>" placeholder="Buscar usuario, acción o detalle...">    <button class="btn btn-outline-secondary">Buscar</button>
 </form>
 
 <div class="table-responsive">

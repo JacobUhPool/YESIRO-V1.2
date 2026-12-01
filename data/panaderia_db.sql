@@ -260,8 +260,6 @@ CREATE TABLE `inventario` (
 -- Volcado de datos para la tabla `inventario`
 --
 
-INSERT INTO `inventario` (`id_producto`, `nombre`, `tipo`, `stock_actual`, `direccion_almacen`, `descripcion`, `alergenos`, `estado_calidad`, `fecha_caducidad`, `hora_revision`, `etiqueta_lote`, `foto_producto`, `correo_supervisor`, `id_usuario`, `fecha_registro`) VALUES
-(1, 'yessef', 'Terminado', 1, 'prueba', 'prueba', 'gluten', 'aprobado', '2026-10-20', '07:23:00', '#ffff00', NULL, 'yessefmartin516@gmail.com', '$2y$10$aBzHxJDJ41jJNXQ27xthXePsrjsrRljwIntsZyraC29itHPBJQRPO', '2026-10-20 13:23:24');
 
 -- --------------------------------------------------------
 
@@ -428,12 +426,12 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id_usuario`, `nombre`, `correo`, `clave_hash`, `rol`, `activo`, `fecha_registro`) VALUES
-(1, 'yessef', 'yessefmartin516@gmail.com', '$2y$10$nerucKvMmIPlBhnl3PcCa.jX0pBQkRg.DYsn92YqWTlq9XxLbnlqa', 'sistemas', 1, '2026-10-20 23:10:56'),
-(2, 'Felix', '24890325@ittizimin.edu.mx', '$2y$10$K00FAJDINrM2bz4DQX.3pe6DSEAr46Uxg9f/hMpb8kBZhsT6H9wvW', 'cajero', 1, '2026-10-20 23:17:53'),
-(3, 'Jairo', 'jairo@gmail.com', '$2y$10$123456789012345678901ujczD5TiARVFtc68bZCAlbEg1fCIexfO', 'sistemas', 1, '2026-10-21 23:09:40'),
-(4, 'junior', 'junior@gmail.com', '$2y$10$CeVFICFjJRqCBwLm8RgkDuim4XuaVlUFuSlfpqTaIRh.Yo5jugk.q', 'cajero', 1, '2026-10-21 23:24:05'),
-(5, 'Mario Castañeda', 'mario@gmail.com', '$2y$10$1SbCVpZZ5HQV2Al.Wh13AOvPZR937pS2XuHvrPtICWMgCpnXo9feu', 'jefe', 1, '2026-10-21 23:28:27'),
-(6, 'Enrique cesar', 'enrique@gmail.com', '$2y$10$t4rqW7b7jvz3d58XI1Q9Y.mDr2y6ZFpPPPAQtTdMEpdq4/BOWiBqS', 'administrador', 1, '2026-10-21 23:29:08');
+(1, 'yessef', 'yessefmartin516@gmail.com', '!', 'sistemas', 0, '2026-10-20 23:10:56'),
+(2, 'Felix', '24890325@ittizimin.edu.mx', '!', 'cajero', 0, '2026-10-20 23:17:53'),
+(3, 'Jairo', 'jairo@gmail.com', '!', 'sistemas', 0, '2026-10-21 23:09:40'),
+(4, 'junior', 'junior@gmail.com', '!', 'cajero', 0, '2026-10-21 23:24:05'),
+(5, 'Mario Castañeda', 'mario@gmail.com', '!', 'jefe', 0, '2026-10-21 23:28:27'),
+(6, 'Enrique cesar', 'enrique@gmail.com', '!', 'administrador', 0, '2026-10-21 23:29:08');
 
 -- --------------------------------------------------------
 

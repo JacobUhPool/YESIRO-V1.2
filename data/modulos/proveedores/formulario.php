@@ -8,7 +8,7 @@ require_once __DIR__ . '/../../config/inicio.php';
 
 $id = (int)($_GET['id'] ?? 0);
 $editando = $id > 0;
-requiere_permiso($editando ? 'proveedores.gestionar' : 'proveedores.gestionar');
+requiere_permiso('proveedores.gestionar');
 
 // Valores iniciales: vacíos (agregar) o los del registro (editar)
 $f = [

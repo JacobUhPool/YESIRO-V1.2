@@ -71,17 +71,30 @@ include RUTA_INCLUDES . '/encabezado.php';
 <template id="fila-plantilla">
     <tr>
         <td>
-            <select name="id_producto[]" class="form-select form-select-sm producto" required>
-                <option value="">Selecciona...</option>
-                <?php foreach ($lista as $p): ?>
-                        <option value="<?= $p['id_producto'] ?>" data-costo="<?= e($p['costo']) ?>" data-unidad="<?= e($p['unidad']) ?>">
+            <label class="d-block">
+                <span class="visually-hidden">Insumo</span>
+                <select name="id_producto[]" class="form-select form-select-sm producto" required>
+                    <option value="">Selecciona...</option>
+                    <?php foreach ($lista as $p): ?>
+                        <option value="<?= $p['id_producto'] ?>" data-costo="<?= e($p['costo']) ?>">
                             <?= e($p['nombre']) ?> (<?= e($p['unidad']) ?>)
-                    </option>
-                <?php endforeach; ?>
-            </select>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
         </td>
-        <td><input type="number" name="cantidad[]" class="form-control form-control-sm cant" min="0.01" step="0.01" required></td>
-        <td><input type="number" name="costo[]" class="form-control form-control-sm costo" min="0" step="0.01" required></td>
+        <td>
+            <label class="d-block">
+                <span class="visually-hidden">Cantidad</span>
+                <input type="number" name="cantidad[]" class="form-control form-control-sm cant" min="0.01" step="0.01" required>
+            </label>
+        </td>
+        <td>
+            <label class="d-block">
+                <span class="visually-hidden">Costo unitario</span>
+                <input type="number" name="costo[]" class="form-control form-control-sm costo" min="0" step="0.01" required>
+            </label>
+        </td>
         <td><button type="button" class="btn btn-sm btn-outline-danger quitar">✕</button></td>
     </tr>
 </template>
