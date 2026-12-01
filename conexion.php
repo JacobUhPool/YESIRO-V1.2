@@ -1,7 +1,7 @@
 <?php
 $host = "127.0.0.1";
 $usuario = "root";
-$clave = "";
+$clave = getenv("DB_PASS") !== false ? getenv("DB_PASS") : (defined("DB_PASS") ? DB_PASS : "");
 $base = "panaderia";
 $puerto = 3307;
 

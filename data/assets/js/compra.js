@@ -26,9 +26,10 @@
     // Eventos dentro de la tabla: cambiar producto (pone su costo), escribir, quitar fila
     filas.addEventListener('change', function (e) {
         if (e.target.classList.contains('producto')) {
-            const costo = e.target.selectedOptions[0].getAttribute('data-costo') || 0;
-            e.target.closest('tr').querySelector('.costo').value = costo;
-            recalcular();
+        const unidad = e.target.selectedOptions[0].getAttribute('data-unidad');
+        const cant = e.target.closest('tr').querySelector('.cant');
+        if (unidad === 'pieza') { cant.step = '1'; cant.min = '1'; cant.value = Math.round(cant.value) || ''; }
+        else { cant.step = '0.01'; cant.min = '0.01'; }
         }
     });
     filas.addEventListener('input', recalcular);

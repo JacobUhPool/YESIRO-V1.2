@@ -47,7 +47,40 @@ include RUTA_INCLUDES . '/encabezado.php';
         <input type="text" class="form-control" name="q" value="<?= e($q) ?>" placeholder="Buscar producto...">
         <button class="btn btn-outline-secondary">Buscar</button>
     </form>
+    <?php $cats_list = $conn->query("SELECT id_categoria, nombre FROM categorias ORDER BY nombre")->fetch_all(MYSQLI_ASSOC); ?>
+<div class="mb-3">
+    <details class="border rounded p-2 bg-light">
+        <summary class="fw-semibold" style="cursor:pointer;">📂 Gestionar secciones / categorías (Crear, editar o eliminar)</summary>
+        <div class="mt-3">
+            <form method="post" action="<?= url('acciones/productos/categorias.php') ?>" class="d-flex gap-2 mb-3" style="max-width:420px;">
+                <?= csrf_campo() ?>
+                <input type="hidden" name="accion" value="crear">
+                <input type="text" name="nombre" class="form-control form-control-sm" placeholder="Nueva sección (ej. Pan integral)" required>
+                <button class="btn btn-sm btn-success">Agregar</button>
+            </form>
+            <div class="d-flex flex-wrap gap-2">
+                <?php foreach ($cats_list as $c): ?>
+                    <div class="d-flex align-items-center gap-1 border rounded p-1 bg-white">
+                        <form method="post" action="<?= url('acciones/productos/categorias.php') ?>" class="d-flex gap-1">
+                            <?= csrf_campo() ?>
+                            <input type="hidden" name="accion" value="editar">
+                            <input type="hidden" name="id_categoria" value="<?= (int)$c['id_categoria'] ?>">
+                            <input type="text" name="nombre" value="<?= e($c['nombre']) ?>" class="form-control form-control-sm" style="width:160px;" required>
+                            <button class="btn btn-sm btn-outline-primary" title="Guardar nombre">✓</button>
+                        </form>
+                        <form method="post" action="<?= url('acciones/productos/categorias.php') ?>" onsubmit="return confirm('¿Eliminar esta sección? Sus productos pasarán a Sin sección.');">
+                            <?= csrf_campo() ?>
+                            <input type="hidden" name="accion" value="eliminar">
+                            <input type="hidden" name="id_categoria" value="<?= (int)$c['id_categoria'] ?>">
+                            <button class="btn btn-sm btn-outline-danger" title="Eliminar sección">✕</button>
+                        </form>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </details>
     <a class="btn btn-cafe ms-auto" href="<?= url('modulos/productos/formulario.php') ?>">➕ Agregar producto</a>
+    
 </div>
 
 <div class="table-responsive">
@@ -80,7 +113,7 @@ include RUTA_INCLUDES . '/encabezado.php';
                         <?= csrf_campo() ?>
                         <input type="hidden" name="id" value="<?= $f['id_producto'] ?>">
                         <input type="number" name="cantidad" class="form-control form-control-sm" style="width:80px"
-                               min="0.01" step="0.01" placeholder="Cant." required>
+                            min="<?= $f['unidad'] === 'pieza' ? '1' : '0.01' ?>" step="<?= $f['unidad'] === 'pieza' ? '1' : '0.01' ?>" placeholder="Cant." required>
                         <button name="operacion" value="sumar" class="btn btn-sm btn-success">+</button>
                         <button name="operacion" value="restar" class="btn btn-sm btn-warning">−</button>
                     </form>

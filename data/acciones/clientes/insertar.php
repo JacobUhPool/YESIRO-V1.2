@@ -26,7 +26,17 @@ if ($v['direccion'] === '') { $v['direccion'] = null; }   // vacío = sin dato (
 
 // PASO 2: validar
 if ($v['nombre'] === null || $v['nombre'] === '') { flash('peligro', 'El campo «Nombre completo» es obligatorio.'); redirigir($volver); }
-if ($v['correo'] !== null && !filter_var($v['correo'], FILTER_VALIDATE_EMAIL)) { flash('peligro', 'El correo no es válido.'); redirigir($volver); }
+// Validar que no exista un cliente duplicado con el mismo nombre
+$st_dup = $conn->prepare("SELECT id_cliente FROM clientes WHERE LOWER(TRIM(nombre)) = LOWER(TRIM(?)) LIMIT 1");
+$st_dup->bind_param("s", $v['nombre']);
+$st_dup->execute();
+$st_dup->store_result();
+if ($st_dup->num_rows > 0) {
+    $st_dup->close();
+    flash('peligro', 'Este cliente ya se encuentra registrado.');
+    redirigir($volver);
+}
+$st_dup->close();
 
 // PASO 3: guardar con INSERT (consulta preparada: los ? se llenan aparte → evita inyección SQL)
 $st = $conn->prepare("INSERT INTO clientes (nombre, telefono, correo, direccion) VALUES (?, ?, ?, ?)");

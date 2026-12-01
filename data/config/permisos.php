@@ -55,8 +55,9 @@ function tiene_permiso($permiso) {
 
 function roles_asignables() {
     $rol = $_SESSION['rol'] ?? '';
-    // Solo Sistemas puede crear, editar o borrar usuarios. Nadie más.
-    if ($rol === 'sistemas') return array_keys(roles());
+    // Sistemas asigna cualquier rango; el Administrador solo da de alta Vendedores.
+    if ($rol === 'sistemas')      return array_keys(roles());
+    if ($rol === 'administrador') return ['cajero'];
     return [];
 }
 

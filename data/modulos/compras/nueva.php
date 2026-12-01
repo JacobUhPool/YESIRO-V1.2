@@ -74,8 +74,8 @@ include RUTA_INCLUDES . '/encabezado.php';
             <select name="id_producto[]" class="form-select form-select-sm producto" required>
                 <option value="">Selecciona...</option>
                 <?php foreach ($lista as $p): ?>
-                    <option value="<?= $p['id_producto'] ?>" data-costo="<?= e($p['costo']) ?>">
-                        <?= e($p['nombre']) ?> (<?= e($p['unidad']) ?>)
+                        <option value="<?= $p['id_producto'] ?>" data-costo="<?= e($p['costo']) ?>" data-unidad="<?= e($p['unidad']) ?>">
+                            <?= e($p['nombre']) ?> (<?= e($p['unidad']) ?>)
                     </option>
                 <?php endforeach; ?>
             </select>

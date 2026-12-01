@@ -106,14 +106,15 @@ function aplicar_recepcion_compra($conn, $id_compra) {
     $st->execute();
     $lineas = $st->get_result()->fetch_all(MYSQLI_ASSOC);
 
-    $up = $conn->prepare("UPDATE productos SET stock = stock + ?, costo = ? WHERE id_producto = ?");
-    foreach ($lineas as $l) {
-        $cant = (float)$l['cantidad'];
-        $costo = (float)$l['costo_unitario'];
-        $idp = (int)$l['id_producto'];
-        $up->bind_param("ddi", $cant, $costo, $idp);
-        $up->execute();
-    }
+// Costo = promedio ponderado. Va ANTES que stock: MySQL evalúa el SET de izquierda a derecha
+$up = $conn->prepare("UPDATE productos SET costo = ROUND((stock * costo + ? * ?) / (stock + ?), 2), stock = stock + ? WHERE id_producto = ?");
+foreach ($lineas as $l) {
+    $cant = (float)$l['cantidad'];
+    $costo = (float)$l['costo_unitario'];
+    $idp = (int)$l['id_producto'];
+    $up->bind_param("ddddi", $cant, $costo, $cant, $cant, $idp);
+    $up->execute();
+}
 }
 
 // ---------------------------------------------------------------------

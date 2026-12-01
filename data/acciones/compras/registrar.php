@@ -28,10 +28,18 @@ foreach ($ids as $i => $idp) {
     $idp = (int)$idp;
     $cant = (float)($cants[$i] ?? 0);
     $costo = (float)($costos[$i] ?? 0);
+    if (($unidades[$idp] ?? '') === 'pieza' && floor($cant) != $cant) {
+    flash('peligro', 'La cantidad de un insumo por pieza debe ser un número entero.');
+    redirigir('modulos/compras/nueva.php');
+}
     if ($idp > 0 && $cant > 0 && $costo >= 0) {
         $lineas[] = [$idp, $cant, $costo];
         $total += $cant * $costo;
     }
+    // Unidad de cada producto (para validar que las piezas sean enteras)
+$unidades = [];
+$r = $conn->query("SELECT id_producto, unidad FROM productos");
+while ($f = $r->fetch_assoc()) { $unidades[(int)$f['id_producto']] = $f['unidad']; }
 }
 if ($id_proveedor <= 0 || !$lineas || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)) {
     flash('peligro', 'Revisa el proveedor, la fecha y que haya al menos un insumo.');

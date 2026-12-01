@@ -54,17 +54,21 @@ function requiere_permiso($permiso) {
     }
 }
 
-//  NUEVA FUNCIÓN: PIN DE SEGURIDAD PARA EL JEFE
+// PIN configurable para el rol jefe (sin dejar '1234' fijo dentro de la función)
+$pin_jefe_esperado = defined('PIN_JEFE') ? PIN_JEFE : '4829';
+
 function requiere_pin_jefe() {
-    if ($_SESSION['rol'] === 'jefe') {
+    global $pin_jefe_esperado;
+    if (($_SESSION['rol'] ?? '') === 'jefe') {
         if (isset($_POST['pin_seguridad'])) {
-            // Este es el PIN del jefe. Puedes cambiar el '1234' por el que quieras.
-            if ($_POST['pin_seguridad'] === '1234') { 
+            $pin_ingresado = trim((string)$_POST['pin_seguridad']);
+            if ($pin_ingresado !== '' && hash_equals((string)$pin_jefe_esperado, $pin_ingresado)) {
                 $_SESSION['pin_verificado'] = true;
             } else {
                 flash('peligro', 'Código de verificación incorrecto.');
             }
         }
+    
 
         // Si el jefe aún no pone su PIN, lo bloqueamos en esta pantalla
         if (empty($_SESSION['pin_verificado'])) {
