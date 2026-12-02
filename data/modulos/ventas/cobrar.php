@@ -57,7 +57,7 @@ include RUTA_INCLUDES . '/encabezado.php';
         <div class="card shadow-sm">
             <div class="card-body">
                <label for="buscar" class="visually-hidden">Buscar pan o bebida</label>
-
+                    <input type="text" id="buscar" class="form-control mb-3" placeholder="🔍 Buscar pan o bebida...">
                 <!-- Secciones (Pan dulce, Pan salado, ...) -->
                 <div class="d-flex flex-wrap gap-2 mb-3">
                     <button type="button" class="btn btn-sm btn-outline-secondary active" data-seccion="todas">Todas</button>
