@@ -21,7 +21,7 @@ $colores = ['sistemas' => 'text-bg-dark', 'jefe' => 'text-bg-danger',
             <?= e(nombre_rol($_SESSION['rol'])) ?>
         </span>
     </p>
-    <img src="<?= url(LOGO) ?>" alt="Logo de la Panadería" class="logo-bienvenida">
+    <img src="<?= url(LOGO) ?>" alt="Logo de la Panificadora" class="logo-bienvenida">
     <p class="text-muted">Selecciona una opción del menú lateral para comenzar a trabajar.</p>
 </div>
 <?php include RUTA_INCLUDES . '/pie.php'; ?>
