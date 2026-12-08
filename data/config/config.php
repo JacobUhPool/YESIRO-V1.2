@@ -6,10 +6,10 @@
    ===================================================================== */
 
 // Nombre que aparece en el encabezado y en la pestaña del navegador
-define('NOMBRE_SISTEMA', 'Panadería "La Reforma" ');
+define('NOMBRE_SISTEMA', 'Panificadora "La Reforma"');
 
 // Ruta del logo (carpeta img/ que ya tienes en el proyecto)
-define('LOGO', 'img/Logo_LaReforma.jpeg');
+define('LOGO', 'img/logo.jpeg');
 
 // ¿Mostrar el pie de página café abajo?  true = sí | false = no
 define('MOSTRAR_PIE', true);
@@ -36,3 +36,4 @@ if ($docroot !== '' && strpos(RUTA_RAIZ, $docroot) === 0) {
 } else {
     define('BASE_URL', '/' . basename(RUTA_RAIZ) . '/');
 }
+
